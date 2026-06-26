@@ -1,0 +1,96 @@
+import java.util.ArrayList;
+
+class Main {
+    public static void main(String[] args) {
+
+        Cliente cliente = new Cliente(1, "Juan", "Oro 65", "sea@gmail.com");
+        Producto producto = new Producto("Laptop", 1200, "P001");
+
+        Pedido pedido = new Pedido(1, cliente);
+
+        pedido.agregarProducto(producto);
+        pedido.agregarProducto(new Producto("Mouse", 50, "P002"));
+
+        System.out.println("Cliente: " + cliente.getNombre());
+
+        System.out.println("Productos del pedido:");
+        for (Producto p : pedido.getProductos()) {
+            System.out.println("- " + p.getNombre());
+        }
+
+        System.out.println("Cantidad de productos: " + pedido.getProductos().size());
+        System.out.println("Total del pedido: " + pedido.calcularTotal());
+    }
+}
+
+class Cliente {
+    private int id;
+    private String nombre;
+    private String direccion;
+    private String correoElectronico;
+
+    public Cliente(int id, String nombre, String direccion, String correo) {
+        this.id = id;
+        this.nombre = nombre;
+        this.direccion = direccion;
+        this.correoElectronico = correo;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+}
+
+class Producto {
+    private String nombre;
+    private int precio;
+    private String codigo;
+
+    public Producto(String nombre, int precio, String codigo) {
+        this.nombre = nombre;
+        this.precio = precio;
+        this.codigo = codigo;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public int getPrecio() {
+        return precio;
+    }
+}
+
+class Pedido {
+    private int id;
+    private Cliente cliente;
+    private ArrayList<Producto> productos;
+
+    public Pedido(int id, Cliente cliente) {
+        this.id = id;
+        this.cliente = cliente;
+        this.productos = new ArrayList<>();
+    }
+
+    public void agregarProducto(Producto producto) {
+        productos.add(producto);
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public ArrayList<Producto> getProductos() {
+        return productos;
+    }
+
+    public int calcularTotal() {
+        int total = 0;
+
+        for (Producto producto : productos) {
+            total += producto.getPrecio();
+        }
+
+        return total;
+    }
+}

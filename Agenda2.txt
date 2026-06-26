@@ -1,0 +1,108 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Main {
+
+    public static void main(String[] args) {
+
+        // Crear etiquetas
+        Etiqueta trabajo = new Etiqueta(1, "Trabajo");
+        Etiqueta familia = new Etiqueta(2, "Familia");
+
+        // Lista de etiquetas
+        List<Etiqueta> etiquetasJuan = new ArrayList<>();
+        etiquetasJuan.add(trabajo);
+        etiquetasJuan.add(familia);
+
+        // Crear contacto
+        Contacto juan = new Contacto(1, "Juan", "123456", "juan@email.com", etiquetasJuan);
+
+        // Vincular ambos lados
+        trabajo.agregarContacto(juan);
+        familia.agregarContacto(juan);
+
+        // ✅ Agregar contacto
+        Contacto.agregar(juan);
+
+        // ✅ Buscar contacto
+        Contacto encontrado = Contacto.buscar(1);
+
+        if (encontrado != null) {
+            System.out.println("Encontrado: " + encontrado.getNombre());
+            Contacto.eliminar(1);
+
+            // Mostrar datos
+            System.out.println("Contacto: " + encontrado.getNombre());
+            System.out.println("Etiquetas:");
+            for (Etiqueta e : encontrado.getEtiquetas()) {
+                System.out.println("- " + e.getNombre());
+            }
+        }
+    }
+}
+
+// Clase Contacto
+class Contacto {
+    private int id;
+    private String nombre;
+    private String telefono;
+    private String correo;
+    private List<Etiqueta> etiquetas;
+
+    private static List<Contacto> lista = new ArrayList<>();
+
+    public Contacto(int id, String nombre, String telefono, String correo, List<Etiqueta> etiquetas) {
+        this.id = id;
+        this.nombre = nombre;
+        this.telefono = telefono;
+        this.correo = correo;
+        this.etiquetas = etiquetas;
+    }
+
+    public int getId() { return id; }
+    public String getNombre() { return nombre; }
+    public String getTelefono() { return telefono; }
+    public String getCorreo() { return correo; }
+    public List<Etiqueta> getEtiquetas() { return etiquetas; }
+
+    public static void agregar(Contacto c) {
+        lista.add(c);
+    }
+
+    public static boolean eliminar(int id) {
+        return lista.removeIf(c -> c.getId() == id);
+    }
+
+    public static Contacto buscar(int id) {
+        for (Contacto c : lista) {
+            if (c.getId() == id) {
+                return c;
+            }
+        }
+        return null;
+    }
+}
+
+// Clase Etiqueta
+class Etiqueta {
+    private int id;
+    private String nombre;
+    private List<Contacto> contactos;
+
+    public Etiqueta(int id, String nombre) {
+        this.id = id;
+        this.nombre = nombre;
+        this.contactos = new ArrayList<>();
+    }
+
+    public void agregarContacto(Contacto c) {
+        contactos.add(c);
+    }
+
+    public List<Contacto> getContactos() {
+        return contactos;
+    }
+
+    public int getId() { return id; }
+    public String getNombre() { return nombre; }
+}

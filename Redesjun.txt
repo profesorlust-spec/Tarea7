@@ -1,0 +1,238 @@
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+class Main {
+public static void main(String[] args) {
+    Persona p1 = new Persona(1, "Ana", "Calle 1", "ana@mail.com");
+    Persona p2 = new Persona(2, "Juan", "Calle 2", "juan@mail.com");
+    Publicacion pub1 = new Publicacion(p1.getNombre(), "Primera publicación");
+    Publicacion pub2 = new Publicacion(p1.getNombre(), "Segunda publicación");
+
+    Grupo grupo = new Grupo("Programación", "Grupo para aprender Java");
+
+    grupo.agregarPublicacion(pub1);
+    grupo.agregarPublicacion(pub2);
+
+    grupo.mostrarPublicaciones();
+     // Ana sigue a Juan
+        p1.seguir(p2);
+        // Mostrar resultado
+        System.out.println(p1.getNombre() + " sigue a:");
+
+        for (Persona p : p1.getSeguidos()) {
+            System.out.println("- " + p.getNombre());
+        }
+    
+}
+}
+
+
+class Persona {
+    private int id;
+    private String nombre;
+    private String direccion;
+    private String correoElectronico;
+      private List<Grupo> grupos;
+      private List<Persona> seguidos;
+
+    public Persona(int id, String nombre, String direccion, String correo) {
+        this.id = id;
+        this.nombre = nombre;
+        this.direccion = direccion;
+        this.correoElectronico = correo;
+       // ✅ Inicializar listas
+        this.grupos = new ArrayList<>();
+        this.seguidos = new ArrayList<>(); 
+    }
+    
+
+
+
+    public String getNombre() {
+        return nombre;
+    }
+     public void unirseAGrupo(Grupo grupo) {
+        grupos.add(grupo);
+    }
+
+    public List<Grupo> getGrupos() {
+        return grupos;
+    }
+   public void seguir(Persona p) {
+    seguidos.add(p);
+  }
+
+public List<Persona> getSeguidos() {
+    return seguidos;
+}
+
+
+}
+
+class Estudiante extends Persona {
+    private String especialidad;
+    private String area;
+
+    // private List<Paciente> pacientes;
+
+    public Estudiante(int id, String nombre, String direccion, String correo,
+                      String especialidad, String area) {
+        super(id, nombre, direccion, correo);
+        this.especialidad = especialidad;
+        this.area = area;
+        // this.pacientes = new ArrayList<>();
+    }
+
+    public String getEspecialidad() {
+        return especialidad;
+    }
+
+    public String getArea() {
+        return area;
+    }
+
+    // public void agregarPaciente(Paciente p) {
+    //     pacientes.add(p);
+    // }
+
+    // public List<Paciente> getPacientes() {
+    //     return pacientes;
+    // }
+}
+
+class Docente extends Persona {
+    private String especialidad;
+    private String area;
+
+    public Docente(int id, String nombre, String direccion, String correo,
+                   String especialidad, String area) {
+        super(id, nombre, direccion, correo);
+        this.especialidad = especialidad;
+        this.area = area;
+    }
+
+    public String getEspecialidad() {
+        return especialidad;
+    }
+
+    public String getArea() {
+        return area;
+    }
+}
+
+class Egresado extends Persona {
+    private String especialidad;
+    private String area;
+
+    public Egresado(int id, String nombre, String direccion, String correo,
+                    String especialidad, String area) {
+        super(id, nombre, direccion, correo);
+        this.especialidad = especialidad;
+        this.area = area;
+    }
+
+    public String getEspecialidad() {
+        return especialidad;
+    }
+
+    public String getArea() {
+        return area;
+    }
+}
+
+class Publicacion {
+    private String autor;
+    private String contenido;
+    private LocalDateTime fecha;
+
+    public Publicacion(String autor, String contenido) {
+        this.autor = autor;
+        this.contenido = contenido;
+        this.fecha = LocalDateTime.now();
+    }
+
+    public String getAutor() {
+        return autor;
+    }
+
+    public String getContenido() {
+        return contenido;
+    }
+
+    public LocalDateTime getFecha() {
+        return fecha;
+    }
+
+    public void mostrarPublicacion() {
+        System.out.println("Autor: " + autor);
+        System.out.println("Fecha: " + fecha);
+        System.out.println("Contenido: " + contenido);
+        System.out.println("-------------------------");
+    }
+}
+
+class Comentario {
+    private String nombre;
+    private String descripcion;
+    private List<Comentario>comentarios;
+
+    public Comentario(String nombre, String descripcion) {
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.comentarios = new ArrayList<>();
+    }
+
+    public void agregarComentario(Comentario c) {
+        comentarios.add(c);
+    }
+
+    public void mostrarComentarios() {
+        System.out.println("Comentario: " + nombre);
+        System.out.println("Descripción: " + descripcion);
+        System.out.println("======================");
+
+        for (Comentario c :comentarios) {
+            c.mostrarComentarios();
+        }
+    }
+}
+
+
+
+class Grupo {
+    private String nombre;
+    private String descripcion;
+    private List<Publicacion> publicaciones;
+
+    public Grupo(String nombre, String descripcion) {
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.publicaciones = new ArrayList<>();
+    }
+
+    public void agregarPublicacion(Publicacion p) {
+        publicaciones.add(p);
+    }
+
+    public void mostrarPublicaciones() {
+        System.out.println("Grupo: " + nombre);
+        System.out.println("Descripción: " + descripcion);
+        System.out.println("======================");
+
+        for (Publicacion p : publicaciones) {
+            p.mostrarPublicacion();
+        }
+    }
+
+    public List<Publicacion> getPublicaciones() {
+        return publicaciones;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+}
